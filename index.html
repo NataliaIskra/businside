@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>SparkLab. Ищу команду</title>
+<title>SparkLab: онлайн-сезон для подростков 14–18</title>
 <meta name="description" content="Онлайн-сезон SparkLab для подростков 14–18 лет. 8 недель, своя команда, настоящий проект.">
 <link rel="icon" href="favicon.ico">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -16,7 +16,7 @@
   }
   *{box-sizing:border-box;margin:0;padding:0}
   html{scroll-behavior:smooth}
-  html,body{overflow-x:hidden}
+  html,body{overflow-x:clip}
   body{color:var(--ink);font-family:'Rubik',sans-serif;font-size:17px;line-height:1.6;background-color:var(--cork);
     background-image:
       radial-gradient(circle at 20% 30%,rgba(0,0,0,.13) 1px,transparent 1.6px),
@@ -26,9 +26,19 @@
       radial-gradient(ellipse at 50% 100%,rgba(0,0,0,.18),transparent 70%);
     background-size:7px 7px,11px 11px,13px 13px,100% 100%,100% 100%;
     box-shadow:inset 0 0 0 14px var(--cork-dark);min-height:100vh}
-  .wrap{max-width:760px;margin:0 auto;padding:34px 20px 120px}
-  .brand{display:inline-block;background:var(--paper);font-weight:800;font-size:17px;padding:4px 12px;transform:rotate(-2deg);
-    box-shadow:0 3px 8px rgba(0,0,0,.25);margin-bottom:26px}
+  .wrap{max-width:760px;margin:0 auto;padding:40px 20px 120px}
+  /* шапка и меню */
+  .top{position:sticky;top:0;z-index:15;background:var(--paper);box-shadow:0 4px 12px rgba(0,0,0,.25)}
+  .top-in{max-width:760px;margin:0 auto;padding:10px 20px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+  .logo{display:flex;flex-direction:column;line-height:1.15;text-decoration:none;color:var(--ink)}
+  .logo b{font-weight:800;font-size:20px}
+  .logo span{font-size:13.5px;color:var(--muted)}
+  .menu{display:flex;gap:4px 16px;flex-wrap:wrap;font-size:15px}
+  .menu a{text-decoration:none;color:var(--ink);border-bottom:2px solid transparent}
+  .menu a:hover{border-bottom-color:var(--marker)}
+  .menu a.go{color:var(--marker);font-weight:600}
+  .top-btn{display:none;background:var(--marker);color:#fff;text-decoration:none;font-weight:600;font-size:14px;padding:7px 12px}
+  [id]{scroll-margin-top:110px}
 
   /* общие элементы доски */
   .card{position:relative;background:var(--paper);padding:30px 26px;margin-top:34px;box-shadow:0 2px 2px rgba(0,0,0,.15),0 12px 24px rgba(0,0,0,.25)}
@@ -128,7 +138,14 @@
   @media (min-width:700px){ .stickers{grid-template-columns:repeat(4,1fr)} }
   @media (max-width:560px){
     body{box-shadow:inset 0 0 0 8px var(--cork-dark)}
-    .wrap{padding:26px 16px 110px}
+    .wrap{padding:34px 16px 110px}
+    .top-in{padding:8px 16px;gap:6px}
+    .logo b{font-size:18px} .logo span{font-size:12.5px}
+    .menu{width:100%;flex-wrap:nowrap;overflow-x:auto;gap:14px;font-size:14.5px;padding-bottom:2px;scrollbar-width:none}
+    .menu::-webkit-scrollbar{display:none}
+    .menu a{white-space:nowrap}
+    .menu a.go{display:none}
+    .top-btn{display:block}
     .notice{padding:38px 20px 0;font-size:15.5px}
     .strips{margin:24px -20px 0}
     .strip{height:120px;font-size:12.5px}
@@ -141,8 +158,22 @@
 </style>
 </head>
 <body>
+<header class="top">
+  <div class="top-in">
+    <a class="logo" href="#"><b>SparkLab</b><span>онлайн-сезон для подростков 14–18</span></a>
+    <a class="top-btn" href="#signup">Записаться</a>
+    <nav class="menu">
+      <a href="#program">Программа</a>
+      <a href="#about">Кто я</a>
+      <a href="#price">Цена</a>
+      <a href="#parents">Родителям</a>
+      <a href="#faq">Вопросы</a>
+      <a href="#signup" class="go">Записаться</a>
+    </nav>
+  </div>
+</header>
+
 <div class="wrap">
-  <div class="brand">SparkLab</div>
 
   <div class="card notice">
     <h1>Ищу команду</h1>
@@ -168,7 +199,7 @@
     <p>Условие одно: через восемь недель проект должен работать, и им должны пользоваться настоящие люди.</p>
   </div>
 
-  <p class="note program-title">8 недель, 8 шагов ↓</p>
+  <p class="note program-title" id="program">8 недель, 8 шагов ↓</p>
   <div class="stickers">
     <div class="sticker"><b>1</b><strong>Для кого мы это делаем</strong><span>Учимся расспрашивать людей так, чтобы узнать правду.</span></div>
     <div class="sticker"><b>2</b><strong>В чём проблема</strong><span>Решаем, что именно делаем и как поймём, что это нужно.</span></div>
@@ -194,7 +225,7 @@
     <p>И ещё восемь недель с людьми, которым тоже интересно что-то делать. Иногда это самое ценное.</p>
   </div>
 
-  <img class="collage-img" src="Natasha.jpg" alt="Наташа и встречи с подростками" width="646" height="475" loading="lazy">
+  <img id="about" class="collage-img" src="Natasha.jpg" alt="Наташа и встречи с подростками" width="646" height="475" loading="lazy">
 
   <div class="card tilt-r me-card">
     <h2>Кто я</h2>
@@ -202,14 +233,14 @@
     <p>Мне интереснее делать с вами настоящие вещи, чем объяснять, как надо жить. Всё, о чём буду рассказывать на встречах, я пробовала сама.</p>
   </div>
 
-  <div class="ticket">
+  <div class="ticket" id="price">
     <div class="price">100 €</div>
     <h2>Сколько стоит</h2>
     <p>100 € за весь сезон, это все восемь встреч. Такая цена только для первого запуска: мы делаем этот сезон впервые, и мне хочется, чтобы попробовать было легко.</p>
     <p>Платить нужно после встречи знакомства, если решишь участвовать. До этого ничего не платишь.</p>
   </div>
 
-  <div class="card parents tilt-l">
+  <div class="card parents tilt-l" id="parents">
     <span class="stamp">для родителей</span>
     <h2>Для родителей</h2>
     <p>Это онлайн-сезон для подростков 14–18 лет: восемь недель, одна встреча в неделю, в группе до 8 человек. Ребята сами выбирают проект и делают его от идеи до запуска. По ходу они разбираются, как устроены исследование, планирование, тексты, продвижение и работа в команде.</p>
@@ -217,7 +248,7 @@
     <p>Если остались вопросы, напишите в чат на этой странице или нам напрямую: <a href="https://t.me/natalia_frushkaiskra">Telegram</a>, <a href="mailto:kochetkova.natalia.an@gmail.com">kochetkova.natalia.an@gmail.com</a>, <a href="https://www.instagram.com/sparklab.club/">Instagram @sparklab.club</a>.</p>
   </div>
 
-  <div class="card pin tilt-r faq">
+  <div class="card pin tilt-r faq" id="faq">
     <h2>Вопросы</h2>
     <details><summary>А если на встрече знакомства пойму, что мне не интересно?</summary><p>Тогда просто не идёшь дальше. Встреча бесплатная, платить нужно, только если решишь участвовать.</p></details>
     <details><summary>Что нужно для участия?</summary><p>Компьютер или ноутбук с интернетом и Zoom. С телефона тоже можно, но работать неудобно.</p></details>
@@ -226,7 +257,7 @@
     <details><summary>Можно прийти с другом?</summary><p>Можно, и это даже хорошо. Только записаться нужно каждому отдельно: мест всего восемь.</p></details>
   </div>
 
-  <button class="cta" onclick="openChat('season')">Записаться на встречу 15 января</button>
+  <button class="cta" id="signup" onclick="openChat('season')">Записаться на встречу 15 января</button>
 
   <footer class="note" style="font-size:22px">SparkLab · Iskra Montessori · Нови-Сад</footer>
 </div>
