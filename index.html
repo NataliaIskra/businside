@@ -1,349 +1,269 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-<meta charset="UTF-8">
+<meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Своё дело — не почитать, а попробовать · Нови Сад</title>
+<title>SparkLab. Ищу команду</title>
+<meta name="description" content="Онлайн-сезон SparkLab для подростков 14–18 лет. 8 недель, своя команда, настоящий проект.">
+<link rel="icon" href="favicon.ico">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@400;700;900&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=PT+Mono&family=Rubik:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
-  :root {
-    --bg: #FBF8F2;
-    --bg-alt: #F0E4D6;
-    --ink: #24211D;
-    --text: #2B2B2B;
-    --text-muted: #6f6a60;
-    --accent: #C36F4E;
-    --accent-deep: #A8563C;
-    --border: #E3D9C4;
-    --font-serif: 'Merriweather', Georgia, serif;
-    --font-sans: 'Nunito Sans', -apple-system, sans-serif;
+  :root{
+    --wall:#e9e4d8; --paper:#fffdf6; --ink:#1d1b18; --muted:#6b665c;
+    --line:#d9d2c2; --accent:#c8f000; --tape:rgba(255,236,150,.75);
   }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--wall);color:var(--ink);font-family:'Rubik',sans-serif;font-size:17px;line-height:1.6;
+    background-image:radial-gradient(rgba(0,0,0,.035) 1px,transparent 1px);background-size:6px 6px}
+  .wrap{max-width:720px;margin:0 auto;padding:28px 18px 120px}
+  .brand{font-weight:800;letter-spacing:-.02em;font-size:18px;margin-bottom:24px}
+  .brand span{background:var(--accent);padding:0 4px}
 
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  html { scroll-behavior: smooth; }
-  body {
-    font-family: var(--font-sans);
-    background: var(--bg);
-    color: var(--text);
-    line-height: 1.65;
-    font-size: 17px;
-    -webkit-font-smoothing: antialiased;
+  /* объявление */
+  .notice{position:relative;background:var(--paper);padding:44px 30px 0;box-shadow:0 2px 0 rgba(0,0,0,.04),0 14px 30px rgba(0,0,0,.08);
+    transform:rotate(-.6deg);font-family:'PT Mono',monospace;font-size:16.5px}
+  .notice:before,.notice:after{content:"";position:absolute;top:-12px;width:90px;height:26px;background:var(--tape)}
+  .notice:before{left:22px;transform:rotate(-6deg)}
+  .notice:after{right:22px;transform:rotate(5deg)}
+  .notice h1{font-family:'Rubik',sans-serif;font-weight:800;font-size:clamp(40px,10vw,64px);line-height:1;text-transform:uppercase;letter-spacing:-.02em;margin-bottom:24px}
+  .notice p{margin-bottom:16px}
+  .strips{display:flex;margin:28px -30px 0;border-top:2px dashed var(--line);overflow:hidden}
+  .strip{flex:1;min-width:0;height:150px;border:0;border-right:2px dashed var(--line);background:var(--paper);cursor:pointer;
+    writing-mode:vertical-rl;transform:rotate(180deg);font-family:'PT Mono',monospace;font-size:14px;color:var(--ink);
+    display:flex;align-items:center;justify-content:center;transition:transform .2s,background .2s}
+  .strip:last-child{border-right:0}
+  .strip:hover{background:var(--accent);transform:rotate(180deg) translateY(-6px)}
+  .strip.torn{visibility:hidden}
+  .hint{text-align:center;font-size:14px;color:var(--muted);margin-top:18px}
+
+  .facts{display:flex;flex-wrap:wrap;gap:8px;margin:34px 0 10px}
+  .facts li{list-style:none;background:var(--paper);border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:15px}
+  .facts li.price{background:var(--accent);border-color:var(--accent);font-weight:600}
+
+  section{background:var(--paper);margin-top:22px;padding:30px;border-left:6px solid var(--accent)}
+  section h2{font-weight:800;font-size:26px;line-height:1.2;margin-bottom:14px;letter-spacing:-.01em}
+  section p{margin-bottom:12px}
+  section p:last-child{margin-bottom:0}
+  .parents{border-left-color:var(--ink)}
+  .faq details{border-top:1px solid var(--line);padding:12px 0}
+  .faq details:last-child{border-bottom:1px solid var(--line)}
+  .faq summary{cursor:pointer;font-weight:600;list-style:none}
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary:after{content:"+";float:right;font-weight:400}
+  .faq details[open] summary:after{content:"−"}
+  .faq details p{margin-top:8px;color:var(--muted)}
+  a{color:var(--ink)}
+  .cta{display:block;width:100%;margin-top:30px;padding:18px;border:2px solid var(--ink);background:var(--accent);
+    font:600 18px 'Rubik',sans-serif;cursor:pointer;box-shadow:4px 4px 0 var(--ink)}
+  .cta:active{transform:translate(2px,2px);box-shadow:2px 2px 0 var(--ink)}
+  footer{margin-top:40px;font-size:14px;color:var(--muted);text-align:center}
+
+  /* чат */
+  .chat-btn{position:fixed;right:18px;bottom:18px;z-index:20;border:2px solid var(--ink);background:var(--paper);border-radius:999px;
+    padding:12px 18px;font:600 15px 'Rubik',sans-serif;cursor:pointer;box-shadow:3px 3px 0 var(--ink)}
+  .chat{position:fixed;inset:auto 12px 12px 12px;max-width:420px;margin-left:auto;height:min(560px,calc(100vh - 24px));z-index:30;
+    background:var(--paper);border:2px solid var(--ink);box-shadow:6px 6px 0 var(--ink);display:none;flex-direction:column}
+  .chat.open{display:flex}
+  .chat-head{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;border-bottom:2px solid var(--ink);font-weight:600}
+  .chat-head button{border:0;background:none;font-size:24px;cursor:pointer;line-height:1}
+  .msgs{flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:10px}
+  .msg{max-width:85%;padding:10px 14px;border-radius:14px;font-size:15.5px;line-height:1.45}
+  .bot{background:#f1ede2;align-self:flex-start;border-bottom-left-radius:4px}
+  .me{background:var(--accent);align-self:flex-end;border-bottom-right-radius:4px}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;align-self:flex-start}
+  .chips button{border:1.5px solid var(--ink);background:var(--paper);border-radius:999px;padding:7px 14px;font:15px 'Rubik',sans-serif;cursor:pointer}
+  .chat-input{display:flex;border-top:2px solid var(--ink)}
+  .chat-input input{flex:1;border:0;padding:14px 16px;font:16px 'Rubik',sans-serif;background:transparent;outline:none}
+  .chat-input button{border:0;border-left:2px solid var(--ink);background:var(--accent);padding:0 18px;font:600 16px 'Rubik',sans-serif;cursor:pointer}
+  .chat-input.hidden{display:none}
+
+  @media (max-width:520px){
+    .wrap{padding-top:20px}
+    .notice{padding:38px 20px 0;font-size:15.5px}
+    .strips{margin:24px -20px 0}
+    .strip{height:120px;font-size:12.5px}
+    .strip:nth-child(n+6){display:none}
+    section{padding:24px 20px}
+    section h2{font-size:23px}
   }
-  .container { width: 88%; max-width: 780px; margin: 0 auto; }
-  a { color: inherit; text-decoration: none; }
-
-  .eyebrow {
-    font-family: var(--font-sans);
-    font-size: 0.78rem;
-    letter-spacing: 0.16em;
-    text-transform: uppercase;
-    color: var(--accent-deep);
-    font-weight: 700;
-    margin-bottom: 18px;
-  }
-
-  h1, h2, h3 { font-family: var(--font-serif); font-weight: 900; line-height: 1.12; color: var(--ink); }
-  h2 { font-size: clamp(2rem, 1.6rem + 2vw, 2.9rem); margin-bottom: 36px; letter-spacing: -0.01em; }
-
-  .btn {
-    display: inline-block;
-    padding: 16px 36px;
-    font-family: var(--font-sans);
-    font-weight: 700;
-    font-size: 1rem;
-    color: #fff;
-    background: var(--accent);
-    border: none;
-    cursor: pointer;
-    letter-spacing: 0.01em;
-  }
-  .btn:hover { background: var(--accent-deep); }
-
-  header {
-    padding: 22px 0;
-  }
-  .header-row { display: flex; justify-content: space-between; align-items: center; }
-  .logo { font-family: var(--font-serif); font-weight: 900; font-size: 1.3rem; color: var(--ink); }
-  .lang-switch { display: flex; gap: 6px; font-size: 0.8rem; }
-  .lang-switch a { padding: 4px 10px; border: 1px solid var(--border); color: var(--text-muted); }
-  .lang-switch a.active { background: var(--accent); color: #fff; border-color: var(--accent); font-weight: 700; }
-
-  section { padding: 84px 0; }
-  .section-cream { background: var(--bg); }
-  .section-tint { background: var(--bg-alt); }
-  .section-dark { background: var(--ink); color: #F2EAD9; }
-  .section-dark h2 { color: #F2EAD9; }
-  .section-dark .text-muted { color: #b8b1a1; }
-
-  .hero { padding: 90px 0 96px; }
-  .hero h1 {
-    font-size: clamp(2.4rem, 1.8rem + 3.6vw, 4.2rem);
-    margin-bottom: 28px;
-    max-width: 680px;
-    letter-spacing: -0.015em;
-  }
-  .hero h1 em { font-style: normal; color: var(--accent); }
-  .hero p { font-size: 1.25rem; color: var(--text-muted); max-width: 520px; margin-bottom: 40px; }
-
-  .big-num-list { list-style: none; }
-  .big-num-list li {
-    padding: 30px 0;
-    border-top: 2px solid var(--ink);
-    display: grid;
-    grid-template-columns: 70px 1fr;
-    gap: 20px;
-    align-items: start;
-  }
-  .big-num-list li:last-child { border-bottom: 2px solid var(--ink); }
-  .big-num-list .num { font-family: var(--font-serif); font-weight: 900; font-size: 2.2rem; color: var(--accent); line-height: 1; }
-  .big-num-list .body-text { font-size: 1.1rem; padding-top: 6px; }
-
-  .weeks-list { list-style: none; }
-  .weeks-list li {
-    padding: 26px 0;
-    border-top: 2px solid var(--border);
-    display: grid;
-    grid-template-columns: 130px 1fr;
-    gap: 16px;
-  }
-  .weeks-list li:last-child { border-bottom: 2px solid var(--border); }
-  .weeks-list .wk { font-family: var(--font-sans); font-weight: 800; font-size: 0.9rem; color: var(--accent); text-transform: uppercase; letter-spacing: 0.04em; padding-top: 4px; }
-  .weeks-list b { display: block; font-size: 1.15rem; margin-bottom: 4px; font-family: var(--font-serif); }
-  .weeks-list span.sub { color: var(--text-muted); }
-  .demo-day {
-    margin-top: 30px;
-    padding: 22px 28px;
-    background: var(--accent);
-    color: #fff;
-    font-family: var(--font-serif);
-    font-weight: 900;
-    font-size: 1.2rem;
-    display: inline-block;
-  }
-
-  .team-grid { display: flex; flex-direction: column; gap: 0; }
-  .team-card { background: var(--bg); border: none; border-top: 2px solid var(--ink); padding: 32px 0; display: flex; gap: 22px; align-items: flex-start; }
-  .team-grid .team-card:last-child { border-bottom: 2px solid var(--ink); }
-  .team-card .avatar { flex-shrink: 0; margin-bottom: 0; }
-  @media (max-width: 560px) {
-    .team-card { flex-direction: column; gap: 14px; }
-  }
-  .avatar {
-    width: 64px; height: 64px;
-    border: 1.5px solid var(--border);
-    background: var(--bg-alt);
-    color: var(--text-muted);
-    display: flex; align-items: center; justify-content: center;
-    font-family: var(--font-serif); font-weight: 700; font-size: 1.4rem;
-    margin-bottom: 18px;
-    border-radius: 50%;
-  }
-  .team-card .role { font-size: 0.75rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent-deep); font-weight: 800; margin-bottom: 6px; }
-  .team-card h4 { font-family: var(--font-serif); font-size: 1.3rem; margin-bottom: 6px; }
-  .team-card p { font-size: 0.92rem; color: var(--text-muted); }
-
-  .details-grid { display: grid; grid-template-columns: 1fr; gap: 0; border-top: 2px solid var(--ink); }
-  @media (min-width: 680px) { .details-grid { grid-template-columns: 1fr 1fr; } }
-  .detail-row { padding: 22px 0; border-bottom: 2px solid var(--ink); }
-  @media (min-width: 680px) { .detail-row:nth-child(odd) { padding-right: 30px; border-right: 2px solid var(--ink); } .detail-row:nth-child(even) { padding-left: 30px; } }
-  .detail-row .k { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--accent-deep); font-weight: 800; margin-bottom: 6px; }
-  .detail-row .v { font-size: 1.15rem; font-family: var(--font-serif); }
-
-  .price-box { background: var(--bg); border: 3px solid var(--ink); padding: 48px 44px; max-width: 480px; position: relative; }
-  .price-badge { display: inline-block; font-size: 0.8rem; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; background: var(--accent); color: #fff; padding: 8px 16px; margin-bottom: 26px; }
-  .price-num { font-family: var(--font-serif); font-size: 3.2rem; font-weight: 900; line-height: 1; }
-  .price-num .old { font-size: 1.5rem; font-weight: 400; color: var(--text-muted); text-decoration: line-through; margin-left: 12px; }
-  .price-eur { color: var(--text-muted); margin: 10px 0 30px; font-size: 1.05rem; }
-  .price-box ul { list-style: none; margin-bottom: 34px; }
-  .price-box ul li { padding: 10px 0; border-top: 1px solid var(--border); font-size: 0.98rem; }
-  .price-note { font-size: 0.82rem; color: var(--text-muted); margin-top: 24px; line-height: 1.6; }
-
-  .faq-item { padding: 26px 0; border-top: 2px solid var(--border); }
-  .faq-item:last-child { border-bottom: 2px solid var(--border); }
-  .faq-item h3 { font-family: var(--font-serif); font-size: 1.2rem; font-weight: 700; margin-bottom: 10px; }
-  .faq-item p { color: var(--text-muted); font-size: 1.02rem; }
-
-  .cta-final h2 { margin-bottom: 16px; }
-  .cta-final p { color: #b8b1a1; margin-bottom: 34px; max-width: 480px; font-size: 1.15rem; }
-
-  footer { padding: 40px 0; }
-  .footer-row { display: flex; flex-direction: column; gap: 20px; font-size: 0.9rem; color: var(--text-muted); }
-  @media (min-width: 680px) { .footer-row { flex-direction: row; justify-content: space-between; } }
-  footer a { color: var(--text-muted); border-bottom: 1px solid var(--border); }
-  footer a:hover { color: var(--accent); border-color: var(--accent); }
 </style>
 </head>
 <body>
+<div class="wrap">
+  <div class="brand">Spark<span>Lab</span></div>
 
-  <header>
-    <div class="container header-row">
-      <div class="logo">SparkLab</div>
-      <div class="lang-switch">
-        <a href="#" class="active">RU</a>
-        <a href="#">SR</a>
-      </div>
-    </div>
-  </header>
+  <div class="notice">
+    <h1>Ищу команду</h1>
+    <p>Нужно человек восемь, от 14 до 18 лет. Опыт не важен. Важно, чтобы хотелось что-то сделать и довести до конца.</p>
+    <p>Идей у меня восемь, можно принести свою. Будем встречаться восемь недель по воскресеньям, в Zoom.</p>
+    <p>Сначала просто познакомимся: 15 января в 18:00 по Белграду. Это бесплатно и ни к чему не обязывает.</p>
+    <div class="strips" id="strips"></div>
+  </div>
+  <p class="hint">Оторви полоску, чтобы записаться</p>
 
-  <section class="hero section-cream">
-    <div class="container">
-      <p class="eyebrow">Офлайн · Нови Сад · старт 17 октября</p>
-      <h1>Для тех, кто хочет попробовать своё дело, а не <em>почитать</em> про него</h1>
-      <p>Для подростков 14–16 лет в Нови Саде. Пять недель по выходным, вместе с нами, шаг за шагом.</p>
-      <a href="#contact" class="btn">Задать вопрос</a>
-    </div>
+  <ul class="facts">
+    <li>14–18 лет</li>
+    <li>онлайн, из любой страны</li>
+    <li>8 недель, с 18 января</li>
+    <li>по воскресеньям, 60–90 минут</li>
+    <li>до 8 человек</li>
+    <li class="price">100 € за весь сезон</li>
+  </ul>
+
+  <section>
+    <h2>Что будем делать</h2>
+    <p>Это решим вместе на встрече знакомства. У меня есть несколько идей, у тебя, может, тоже найдутся. Выберем одну и договоримся о главном: для кого мы это делаем, что должно получиться в конце и кто чем займётся.</p>
+    <p>Условие одно: через восемь недель проект должен работать, и им должны пользоваться настоящие люди.</p>
   </section>
 
-  <section class="section-tint">
-    <div class="container">
-      <h2>Кому подходит</h2>
-      <ul class="big-num-list">
-        <li><span class="num">01</span><span class="body-text">Думают, чем займутся, когда вырастут, и хотят попробовать разные варианты</span></li>
-        <li><span class="num">02</span><span class="body-text">Уже что-то пробовали заработать и хочется погрузиться в это глубже</span></li>
-        <li><span class="num">03</span><span class="body-text">Смотрят видео или читают про предпринимателей и видят себя в этой роли</span></li>
-        <li><span class="num">04</span><span class="body-text">Хотят зарабатывать сами, а не просить у родителей</span></li>
-      </ul>
-    </div>
+  <section>
+    <h2>Как это будет</h2>
+    <p>Каждое воскресенье сначала минут 15–20 я рассказываю что-то полезное: как расспрашивать людей, как сделать первую версию быстро, как сделать так, чтобы о проекте узнали. Без лекций, на живых примерах.</p>
+    <p>Остальное время мы делаем проект. У каждого своя роль: кто-то расспрашивает людей, кто-то пишет, кто-то рисует, кто-то продвигает, кто-то следит, чтобы всё успеть. Если роль надоела, можно поменяться.</p>
+    <p>За восемь недель мы пройдём весь путь: от вопроса «а кому это нужно?» до проекта, которым пользуются.</p>
   </section>
 
-  <section class="section-cream">
-    <div class="container">
-      <h2>Что получит подросток на выходе</h2>
-      <ul class="big-num-list">
-        <li><span class="num">01</span><span class="body-text"><b>Свой проект, доведённый от идеи до результата</b><br><span style="color:var(--text-muted); font-size:0.95rem;">Помогаем подростку определиться с идеей и подобрать решения исходя из задумки.</span></span></li>
-        <li><span class="num">02</span><span class="body-text"><b>Реальный контакт с клиентом, возможно — первую продажу</b><br><span style="color:var(--text-muted); font-size:0.95rem;">Рассказываем про каналы и способы продаж, а также основные приёмы.</span></span></li>
-        <li><span class="num">03</span><span class="body-text"><b>Опыт выступления на Demo Day</b><br><span style="color:var(--text-muted); font-size:0.95rem;">Мы пригласим на Demo Day реальных новисадских предпринимателей, чтобы у подростков была возможность попитчить свои идеи практикам.</span></span></li>
-        <li><span class="num">04</span><span class="body-text"><b>Обратную связь от практикующих предпринимателей</b><br><span style="color:var(--text-muted); font-size:0.95rem;">Расскажем, как собрать больше обратной связи о своей идее и вывести проект на новый уровень.</span></span></li>
-      </ul>
-    </div>
+  <section>
+    <h2>Что останется</h2>
+    <p>Во-первых, сам проект. Его можно показать другу, вставить в портфолио или продолжить, если затянет.</p>
+    <p>Во-вторых, ты будешь знать, как это делается: как из «было бы классно» получается штука, которой пользуются люди. Это работает с любой идеей, не только с этой.</p>
+    <p>И ещё восемь недель с людьми, которым тоже интересно что-то делать. Иногда это самое ценное.</p>
   </section>
 
-  <section class="section-tint">
-    <div class="container">
-      <h2>Как проходит программа</h2>
-      <p style="color:var(--text-muted); margin-bottom: 32px; font-size: 1.1rem;">5 недель, 10 встреч по 2 в неделю — в субботу и воскресенье, 1,5–2 часа каждая.</p>
-      <ul class="weeks-list">
-        <li><span class="wk">Неделя 1</span><span><b>С чего начать</b><span class="sub">Как найти свою идею? Кто твой клиент и конкуренты? Есть идея и аудитория — какие первые шаги?</span></span></li>
-        <li><span class="wk">Неделя 2</span><span><b>Модель бизнеса</b><span class="sub">Что такое бизнес-модель и как её построить? Как найти первых клиентов, чтобы протестировать модель? Что нужно учесть при планировании?</span></span></li>
-        <li><span class="wk">Неделя 3</span><span><b>Продажи</b><span class="sub">Кому и как продавать? Какие есть каналы продаж? Как масштабироваться после первых клиентов?</span></span></li>
-        <li><span class="wk">Неделя 4</span><span><b>Как рассказать о продукте понятно</b><span class="sub">Как объяснить ценность продукта? А как обосновать цену после того, как ценность донесена? Как меняется подача в зависимости от аудитории, формата и времени?</span></span></li>
-        <li><span class="wk">Неделя 5</span><span><b>Работа с людьми и живой предприниматель</b><span class="sub">Готовим историю продукта для финального питчинга. Тестируем презентации и подачу, даём советы по доработке и внедрению идеи в жизнь.</span></span></li>
-      </ul>
-      <div class="demo-day">Demo Day — после программы</div>
-    </div>
+  <section>
+    <h2>Кто я</h2>
+    <p>Меня зовут Наташа. В прошлой жизни я была замдиректора ИТ-департамента: большие проекты, бесконечные совещания. Сейчас я предприниматель и консультант, и совещаний стало гораздо меньше. Четвёртый год работаю с детьми и подростками: у меня монтессори-школа в Нови-Саде.</p>
+    <p>Мне интереснее делать с вами настоящие вещи, чем объяснять, как надо жить. Всё, о чём буду рассказывать на встречах, я пробовала сама.</p>
   </section>
 
-  <section class="section-cream">
-    <div class="container">
-      <h2>Кто ведёт</h2>
-      <div class="team-grid">
-        <div class="team-card">
-          <div class="avatar">Н</div>
-          <div>
-            <div class="role">Русскоязычная группа</div>
-            <h4>Наталья Кочеткова — математик, предприниматель и управленец</h4>
-            <p>Закончила мех-мат МГУ имени М.В. Ломоносова, 20 лет в IT и управлении, последние 5 лет — предприниматель. Совладелица Монтессори-школы «Искра» и центра поддержки семейного образования в Нови-Саде. Создатель клуборатории: бизнес-клуба для подростков.<br><br>Свои первые деньги заработала в 10 лет — после уроков бежала в мастерскую, где делала ёлочные игрушки, по сдельной оплате.</p>
-          </div>
-        </div>
-        <div class="team-card">
-          <div class="avatar">Ю</div>
-          <div>
-            <div class="role">Русскоязычная группа</div>
-            <h4>Юлия Грау Черненко — преподаватель и проектный менеджер с 10-летним опытом</h4>
-            <p>Преподаю подросткам (лицей НИУ ВШЭ) с 2016 года. Преподаватель НИУ Высшая Школа Экономики с 2017 до 2022 года, в том числе лучший преподаватель по итогам голосования студентов в 2020 году. Выпускница университета Кот д'Азур (Франция), программа Smart EdTech. Автор интенсивов и образовательных игр для подростков по основам бизнеса, проектного менеджмента и финансовой грамотности.<br><br>Свои первые деньги заработала в 9 лет на продаже липового цвета в аптеки.</p>
-          </div>
-        </div>
-        <div class="team-card">
-          <div class="avatar">?</div>
-          <div>
-            <div class="role">Сербоязычная группа</div>
-            <h4>Ведущий уточняется</h4>
-            <p>Скоро объявим</p>
-          </div>
-        </div>
-      </div>
-    </div>
+  <section>
+    <h2>Сколько стоит</h2>
+    <p>100 € за весь сезон, это все восемь встреч. Такая цена только для первого запуска: мы делаем этот сезон впервые, и мне хочется, чтобы попробовать было легко.</p>
+    <p>Платить нужно после встречи знакомства, если решишь участвовать. До этого ничего не платишь.</p>
   </section>
 
-  <section class="section-tint">
-    <div class="container">
-      <h2>Формат и детали</h2>
-      <div class="details-grid">
-        <div class="detail-row"><div class="k">Место</div><div class="v">Нови Сад, Трг 1. Маjа 4</div></div>
-        <div class="detail-row"><div class="k">Даты</div><div class="v">По выходным, 5 недель, старт 17 октября</div></div>
-        <div class="detail-row"><div class="k">Длительность встречи</div><div class="v">1,5–2 часа</div></div>
-        <div class="detail-row"><div class="k">Группа</div><div class="v">8–16 человек</div></div>
-        <div class="detail-row"><div class="k">Возраст</div><div class="v">14–16 лет</div></div>
-        <div class="detail-row"><div class="k">Языки</div><div class="v">Русскоязычный и сербоязычный потоки</div></div>
-      </div>
-    </div>
+  <section class="parents">
+    <h2>Для родителей</h2>
+    <p>Это онлайн-сезон для подростков 14–18 лет: восемь недель, одна встреча в неделю, в группе до 8 человек. Ребята сами выбирают проект и делают его от идеи до запуска. По ходу они разбираются, как устроены исследование, планирование, тексты, продвижение и работа в команде.</p>
+    <p>Встречи веду я, Наталья Кочеткова. В конце сезона вы получите короткий итог: что сделала команда и чем занимался ваш ребёнок.</p>
+    <p>Если остались вопросы, напишите в чат на этой странице или нам напрямую: <a href="https://t.me/natalia_frushkaiskra">Telegram</a>, <a href="mailto:kochetkova.natalia.an@gmail.com">kochetkova.natalia.an@gmail.com</a>, <a href="https://www.instagram.com/sparklab.club/">Instagram @sparklab.club</a>.</p>
   </section>
 
-  <section class="section-cream" id="pricing">
-    <div class="container">
-      <h2>Стоимость</h2>
-      <div class="price-box">
-        <span class="price-badge">Early bird до 7 октября</span>
-        <div class="price-num">22 000 <span class="old">26 000</span></div>
-        <div class="price-eur">динар (≈186€ вместо ≈220€)</div>
-        <ul>
-          <li>10 встреч + Demo Day</li>
-          <li>Группа 8–16 человек</li>
-          <li>Встреча с практикующим предпринимателем</li>
-          <li>Офлайн, Трг 1. Маjа 4, Нови Сад</li>
-        </ul>
-        <a href="#contact" class="btn">Задать вопрос</a>
-      </div>
-    </div>
+  <section class="faq">
+    <h2>Вопросы</h2>
+    <details><summary>А если на встрече знакомства пойму, что мне не интересно?</summary><p>Тогда просто не идёшь дальше. Встреча бесплатная, платить нужно, только если решишь участвовать.</p></details>
+    <details><summary>Что нужно для участия?</summary><p>Компьютер или ноутбук с интернетом и Zoom. С телефона тоже можно, но работать неудобно.</p></details>
+    <details><summary>А если пропущу встречу?</summary><p>Ничего страшного, расскажем, что было, и ты продолжишь свою часть работы. Только предупреди команду заранее: от тебя тоже кто-то ждёт.</p></details>
+    <details><summary>На каком языке всё проходит?</summary><p>На русском.</p></details>
+    <details><summary>Можно прийти с другом?</summary><p>Можно, и это даже хорошо. Только записаться нужно каждому отдельно: мест всего восемь.</p></details>
   </section>
 
-  <section class="section-tint">
-    <div class="container">
-      <h2>Частые вопросы</h2>
-      <div class="faq-item">
-        <h3>Нужен ли опыт или готовая идея?</h3>
-        <p>Нет. Программа открыта для всех, кто просто хочет попробовать — опыт и идея не обязательны.</p>
-      </div>
-      <div class="faq-item">
-        <h3>Ребёнку нужно будет выступать перед незнакомыми людьми?</h3>
-        <p>На Demo Day — да, но это подготовленное выступление о своём проекте перед знакомой группой и приглашёнными гостями, не экзамен и не давление.</p>
-      </div>
-      <div class="faq-item">
-        <h3>Что если ребёнок пропустит одну из встреч?</h3>
-        <p><em>Ответ уточняется</em></p>
-      </div>
-      <div class="faq-item">
-        <h3>Есть ли скидка, если участвуют двое детей из семьи?</h3>
-        <p><em>Ответ уточняется</em></p>
-      </div>
-      <div class="faq-item">
-        <h3>Можно ли оплатить частями?</h3>
-        <p><em>Ответ уточняется</em></p>
-      </div>
-      <div class="faq-item">
-        <h3>Ребёнку 13 или 17 лет — можно попробовать?</h3>
-        <p><em>Ответ уточняется</em></p>
-      </div>
-    </div>
-  </section>
+  <button class="cta" onclick="openChat('season')">Записаться на встречу 15 января</button>
 
-  <section class="section-dark cta-final" id="contact">
-    <div class="container">
-      <h2>Записаться на интенсив</h2>
-      <p>Мест ограниченное количество: от 8 до 16 человек в группе.</p>
-      <a href="https://t.me/natalia_frushkaiskra" target="_blank" class="btn">Написать нам</a>
-    </div>
-  </section>
+  <footer>SparkLab · Iskra Montessori · Нови-Сад</footer>
+</div>
 
-  <footer class="section-cream">
-    <div class="container footer-row">
-      <div>SparkLab · офлайн-интенсив от команды Iskra Montessori</div>
-      <div>
-        <a href="https://t.me/fruiskra" target="_blank">Телеграм-канал</a>
-      </div>
-    </div>
-  </footer>
+<button class="chat-btn" onclick="openChat('question')">Задать вопрос</button>
 
+<div class="chat" id="chat" role="dialog" aria-label="Чат SparkLab">
+  <div class="chat-head"><span id="chatTitle">SparkLab</span><button onclick="closeChat()" aria-label="Закрыть">×</button></div>
+  <div class="msgs" id="msgs"></div>
+  <form class="chat-input" id="chatForm">
+    <input id="chatInput" autocomplete="off" placeholder="Напиши ответ">
+    <button type="submit">→</button>
+  </form>
+</div>
+
+<script>
+// Адрес сервера на Railway, куда уходят заявки (тот же /submit-lead, что и на основном сайте)
+const BACKEND = 'https://sparklab.iskramontessori.com';
+
+// отрывные полоски
+const strips = document.getElementById('strips');
+for (let i = 0; i < 8; i++) {
+  const b = document.createElement('button');
+  b.className = 'strip';
+  b.textContent = '15 января · записаться';
+  b.onclick = () => { b.classList.add('torn'); openChat('season'); };
+  strips.appendChild(b);
+}
+
+// сценарии чата
+const flows = {
+  season: {
+    title: 'Запись на 15 января',
+    intro: ['Привет! Записываю тебя на встречу знакомства 15 января в 18:00 по Белграду.', 'Пара вопросов, и готово.'],
+    steps: [
+      {key:'name', q:'Как тебя зовут?'},
+      {key:'age', q:'Сколько тебе лет?', chips:['14','15','16','17','18']},
+      {key:'country', q:'В какой ты стране?'},
+      {key:'telegram', q:'Твой Telegram, чтобы прислать ссылку на встречу? Например, @nickname'},
+      {key:'parent_contact', q:'И контакт кого-то из родителей: телефон, Telegram или почта.'}
+    ],
+    done:'Записала! За день до встречи пришлю ссылку в Telegram. До 15 января!'
+  },
+  question: {
+    title: 'Вопрос',
+    intro: ['Привет! Напиши свой вопрос, я отвечу лично.'],
+    steps: [
+      {key:'question', q:'Что хочешь спросить?'},
+      {key:'contact', q:'Куда тебе ответить? Telegram, телефон или почта.'}
+    ],
+    done:'Спасибо! Отвечу в течение суток.'
+  }
+};
+
+let flow = null, step = 0, answers = {};
+const chat = document.getElementById('chat'), msgs = document.getElementById('msgs');
+const form = document.getElementById('chatForm'), input = document.getElementById('chatInput');
+
+function say(text, who='bot') {
+  const d = document.createElement('div');
+  d.className = 'msg ' + who; d.textContent = text;
+  msgs.appendChild(d); msgs.scrollTop = msgs.scrollHeight;
+}
+function chips(list) {
+  const c = document.createElement('div'); c.className = 'chips';
+  list.forEach(v => { const b = document.createElement('button'); b.type='button'; b.textContent = v;
+    b.onclick = () => { c.remove(); answer(v); }; c.appendChild(b); });
+  msgs.appendChild(c); msgs.scrollTop = msgs.scrollHeight;
+}
+function ask() {
+  const s = flow.steps[step];
+  setTimeout(() => { say(s.q); if (s.chips) chips(s.chips); input.focus(); }, 350);
+}
+function openChat(type) {
+  flow = flows[type]; step = 0; answers = {type};
+  msgs.innerHTML = ''; form.classList.remove('hidden');
+  document.getElementById('chatTitle').textContent = flow.title;
+  chat.classList.add('open');
+  flow.intro.forEach((t, i) => setTimeout(() => say(t), i * 300));
+  setTimeout(ask, flow.intro.length * 300);
+}
+function closeChat() { chat.classList.remove('open'); }
+
+async function answer(text) {
+  say(text, 'me');
+  answers[flow.steps[step].key] = text;
+  step++;
+  if (step < flow.steps.length) { ask(); return; }
+  form.classList.add('hidden');
+  try {
+    const r = await fetch(BACKEND + '/submit-lead', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify(answers)});
+    if (!r.ok) throw new Error();
+    say(flow.done);
+  } catch (e) {
+    say('Что-то не отправилось. Напиши мне, пожалуйста, напрямую в Telegram: t.me/natalia_frushkaiskra');
+  }
+}
+form.addEventListener('submit', e => {
+  e.preventDefault();
+  const v = input.value.trim();
+  if (!v || !flow || step >= flow.steps.length) return;
+  input.value = ''; answer(v);
+});
+</script>
 </body>
 </html>
